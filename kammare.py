@@ -2,7 +2,8 @@ import klasser
 import random as rand
 def fälla(spelaren):
     # if kammartyp == "fälla":
-    spelaren.hp -= rand.choices([10, 25, 15], weights=[50, 10, 20], k=80)
+    skada = rand.choices([10, 25, 15], weights=[50, 10, 20], k=80)
+    spelaren.hp -=skada
     print(f"Du stötte på en fälla och har kvar {spelaren.hp} hp")
 
 

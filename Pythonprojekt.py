@@ -4,29 +4,23 @@ import kammare
 import random as rand
 import text
 
-
-hp=100
-str=10
-lvl=0
-inventory=["potion","Häxa"]
-
 text.print_title()
 spelarens_namn = printasaker.print_början()
-spelare = klasser.player (str, hp, inventory, lvl)
+spelare = klasser.player (10, 100, ["knytnäve"], 0)
 
 
 dorrar = ["Monster", "Kista", "Fälla"]
 
 
 
-while spelare.hp:
+while spelare.hp>0:
     rand.shuffle(dorrar)
     while True:
         val= input(f"Hej {spelarens_namn} tryck s för att starta eller i för att se inventory eller e för egenskaper")
         if val=="s":
             break
         elif val=="i":
-            print(inventory)
+            print(spelare.inventory)
         elif val=="e":
             spelare.print_egenskaper()
         else:
@@ -51,9 +45,5 @@ while spelare.hp:
         kammare.fälla(spelare)
     elif kammartyp=="Kista":
         kammare.kista(spelare)
-
-
-
-
 
 
