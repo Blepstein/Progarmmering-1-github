@@ -6,7 +6,7 @@ import text
 
 
 hp=100
-str=0
+str=10
 lvl=0
 inventory=["potion","Häxa"]
 
@@ -16,10 +16,11 @@ spelare = klasser.player (str, hp, inventory, lvl)
 
 
 dorrar = ["Monster", "Kista", "Fälla"]
-rand.shuffle(dorrar)
-kammartyp=dorrar[0]
 
-while True:
+
+
+while spelare.hp:
+    rand.shuffle(dorrar)
     while True:
         val= input(f"Hej {spelarens_namn} tryck s för att starta eller i för att se inventory eller e för egenskaper")
         if val=="s":
@@ -33,22 +34,23 @@ while True:
 
     while True:
         try:
-            kammare = int(input("Välj mellan kammare 1 2 eller 3 "))
+            kammarnummer = int(input("Välj mellan kammare 1 2 eller 3 "))
 
-            if kammare == 1 or kammare == 2 or kammare == 3:
+            if kammarnummer == 1 or kammarnummer == 2 or kammarnummer == 3:
                 break
             else:
                 print("Skriv 1 2 eller 3")
                 continue
         except:
             print("Skriv 1 2 eller 3 med siffror")
-    print("Bakom dörren finns:", dorrar[kammare - 1])
+    kammartyp = dorrar[kammarnummer - 1]
+    print("Bakom dörren finns:", dorrar[kammarnummer - 1])
     if kammartyp=="Monster":
-        kammare.monster_fight()
+        kammare.monster_fight(spelare)
     elif kammartyp=="Fälla":
-        kammare.fälla()
+        kammare.fälla(spelare)
     elif kammartyp=="Kista":
-        kammare.kista()
+        kammare.kista(spelare)
 
 
 
