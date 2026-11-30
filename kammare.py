@@ -3,8 +3,9 @@ import Pythonprojekt
 import random as rand
 def fälla():
     # if kammartyp == "fälla":
-    hp -= rand.randint(10,30)
-    print(f"Du stötte på en fälla och har kvar {hp} hp")
+    hp -= rand.randint[10,25,15]
+    skada_fälla = rand.choices([10, 25, 15], weights=[50, 10, 20], k=80)
+    print(f"Du stötte på en fälla och har kvar {hp} hp)
 
 
 
