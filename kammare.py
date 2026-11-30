@@ -1,11 +1,12 @@
 import klasser
 import Pythonprojekt
 import random as rand
-def fälla():
+def fälla(hp):
     # if kammartyp == "fälla":
-    hp -= rand.randint[10,25,15]
+    hp -= rand.randint(10, 25)
     skada_fälla = rand.choices([10, 25, 15], weights=[50, 10, 20], k=80)
     print(f"Du stötte på en fälla och har kvar {hp} hp")
+    return hp
 
 
 
