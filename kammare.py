@@ -1,7 +1,7 @@
 import klasser
 import Pythonprojekt
 import random as rand
-def fälla(hp):
+def fälla():
     # if kammartyp == "fälla":
     hp -= rand.randint(10, 25)
     skada_fälla = rand.choices([10, 25, 15], weights=[50, 10, 20], k=80)
