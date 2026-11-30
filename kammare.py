@@ -2,7 +2,7 @@ import klasser
 import random as rand
 def fälla(spelaren):
     # if kammartyp == "fälla":
-    spelaren.hp -= rand.randint(10,30)
+    spelaren.hp -= rand.choices([10, 25, 15], weights=[50, 10, 20], k=80)
     print(f"Du stötte på en fälla och har kvar {spelaren.hp} hp")
 
 
@@ -19,7 +19,7 @@ def kista(spelaren):
     resultat = rand.choices(frukter, weights=[70, 25], k=1)
     item_i_kistan = resultat[0]
     spelaren.inventory.append(item_i_kistan)
-    print(f"Du hittade en {spelaren.name}!")
+    print(f"Du hittade en {item_i_kistan.name}!")
     #om kistans items är mer än fem ska man behöva byta ut den
 
 # #FÖR KISTOR OCH FÄLLOR

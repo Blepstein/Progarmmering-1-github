@@ -19,7 +19,7 @@ dorrar = ["Monster", "Kista", "Fälla"]
 
 
 
-while True:
+while spelare.hp:
     rand.shuffle(dorrar)
     while True:
         val= input(f"Hej {spelarens_namn} tryck s för att starta eller i för att se inventory eller e för egenskaper")
@@ -50,7 +50,7 @@ while True:
     elif kammartyp=="Fälla":
         kammare.fälla(spelare)
     elif kammartyp=="Kista":
-        kammare.kista(inventory)
+        kammare.kista(spelare)
 
 
 
