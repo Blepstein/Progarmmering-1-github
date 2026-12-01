@@ -1,4 +1,14 @@
+import kammare
+import klasser
+
 def print_början():
     print("Detta är ett textbaserat äventyrsspel där du navigerar genom kammare i slott, samlar på dig föremål och slåss mot monster")
     namn = input("Vad vill du heta under spelens gång?")
     return namn
+
+def printa_inventory(self):
+    if len(self.inventory) == 0:
+            print("Ryggsäcken är tom.")
+    for item in self.inventory:
+        print(self.name)
+        print("Hej")

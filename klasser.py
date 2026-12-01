@@ -1,15 +1,14 @@
-class inventory:
-    def __init__ (self,name, attribute, strengh_bonus):
+class item:
+    def __init__ (self,name, strengh_bonus):
         self.name = name
-        self.attribute = attribute
         self.strengh_bonus = strengh_bonus
 
 
 class player:
-    def __init__(self,strengh, hp, inventory, level):
+    def __init__(self,strengh, hp, inventory ,level):
         self.strengh = strengh
         self.hp = hp
-        self.inventory = inventory
+        self.inventory = inventory #inte []?
         self.level = level
 
     def print_egenskaper(self):
@@ -17,5 +16,6 @@ class player:
 
 class monster:
     def __init__(self,strengh):
+        self.strengh = strengh
         pass
     

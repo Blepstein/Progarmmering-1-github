@@ -8,8 +8,8 @@ def fälla(spelaren):
 
 
 
-svärd = klasser.inventory ("svärd",0,10)
-dolk = klasser.inventory ("dolk",0,10)
+svärd = klasser.item ("svärd",10)
+dolk = klasser.item ("dolk",10)
 
 
 #if klasser.kammartyp == "kista":
@@ -23,11 +23,6 @@ def kista(spelaren):
     print(f"Du hittade en {item_i_kistan.name}!")
     #om kistans items är mer än fem ska man behöva byta ut den
 
-# #FÖR KISTOR OCH FÄLLOR
-# frukter = ["Äpple", "Banan", "Drakfrukt"]
-# # Äpple har vikt 70, Banan 25, Drakfrukt 5 (totalt 100)
-# resultat = random.choices(frukter, weights=[70, 25, 5], k=1)
-
 
 def monster_fight(spelaren):
 #while hp > 0:
@@ -40,3 +35,5 @@ def monster_fight(spelaren):
     else:
         print('Du slog ner monstret!')
         spelaren.level += 1
+
+
