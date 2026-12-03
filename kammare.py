@@ -16,7 +16,29 @@ def kista(spelaren):
     
     item_i_kistan = klasser.item(vapentyp, bonus)
     spelaren.inventory.append(item_i_kistan)
+    print(f"Du hittade en {item_i_kistan.name}!")
+    lägga_till_i_kista(spelaren,resultat)
+    #om kistans items är mer än fem ska man behöva byta ut den
     print(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
+
+
+def lägga_till_i_kista(spelare, nytt_item):
+    if len(spelare.inventory)<5:
+        spelare.inventory.append(nytt_item)
+    else: 
+        print("Inventoryt är fullt")
+        svar = input("Vill du byta ut ett item i inventoryt")
+        if svar == "ja":
+            printasaker.printa_inventory(spelare)
+            for i in range(len(self.inventory)):
+                print(f"{i + 1}. {self.inventory[i].name}")
+                val = int(input("Vilket nummer vill du byta ut? "))
+                inventory[val - 1] = ny_item
+
+
+
+
+
 
 
 def monster_fight(spelaren):
