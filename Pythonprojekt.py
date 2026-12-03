@@ -22,7 +22,7 @@ while spelare.hp>0:
         elif val=="i":
             printasaker.printa_inventory(spelare)
         elif val=="e":
-            spelare.print_egenskaper()
+            printasaker.print_egenskaper(spelare)
         else:
             print("Skriv s i eller e")
 
