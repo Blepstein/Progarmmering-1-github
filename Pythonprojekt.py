@@ -16,15 +16,15 @@ dorrar = ["Monster", "Kista", "Fälla"]
 while spelare.hp>0:
     rand.shuffle(dorrar)
     while True:
-        val= input(f"Hej {spelarens_namn} tryck s för att starta eller i för att se inventory eller e för egenskaper")
+        val= input(f"Hej {spelarens_namn} tryck s för att starta eller i för att se inventory eller e för egenskaper: ")
         if val=="s":
             break
         elif val=="i":
             printasaker.printa_inventory(spelare)
         elif val=="e":
-            printasaker.print_egenskaper(spelare)
+            spelare.print_egenskaper()
         else:
-            print("Skriv s, i eller e")
+            print("Skriv s i eller e")
 
     while True:
         try:
