@@ -24,7 +24,7 @@ while spelare.hp>0:
         elif val=="e":
             spelare.print_egenskaper()
         else:
-            print("Skriv s i eller e")
+            print("Skriv s, i eller e")
 
     while True:
         try:
