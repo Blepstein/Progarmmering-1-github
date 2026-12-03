@@ -2,9 +2,8 @@ import klasser
 import printasaker
 import kammare
 import random as rand
-import text
 
-text.print_title()
+printasaker.print_title()
 spelarens_namn = printasaker.print_början()
 spelare = klasser.player (10, 100,[], 1)
 
