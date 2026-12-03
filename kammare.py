@@ -8,11 +8,6 @@ def fälla(spelaren):
 
 
 
-svärd = klasser.item ("svärd", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
-dolk = klasser.item ("dolk", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
-spjut = klasser.item ("spjut", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
-stridsklubba = klasser.item ("stridsklubba", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
-
 
 #if klasser.kammartyp == "kista":
 def kista(spelaren):
