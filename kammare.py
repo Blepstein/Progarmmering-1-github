@@ -30,10 +30,12 @@ def monster_fight(spelaren):
     if spelaren.strengh < monster:
         print('Monstret slog ner dig!')
         spelaren.hp = spelaren.hp - 10
+        print(f"Du förlorade 10hp och har {spelaren.hp} kvar")
     elif spelaren.strengh == monster:
         print('Oavgjort')
     else:
         print('Du slog ner monstret!')
         spelaren.level += 1
+        print(f"Nu är du på level {spelaren.level}")
 
 
