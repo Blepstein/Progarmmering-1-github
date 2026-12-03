@@ -1,5 +1,7 @@
 import klasser
 import random as rand
+import printasaker
+
 def fälla(spelaren):
     # if kammartyp == "fälla":
     skada = rand.choices([10, 25, 15], weights=[50, 10, 20], k=1)
@@ -13,12 +15,9 @@ def fälla(spelaren):
 def kista(spelaren):
     vapentyp = rand.choice(["svärd", "dolk", "spjut", "stridsklubba"])
     bonus = rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0]
-    
     item_i_kistan = klasser.item(vapentyp, bonus)
-    print(f"Du hittade en {item_i_kistan.name}!")
-    lägga_till_i_kista(spelaren, item_i_kistan)
-    #om kistans items är mer än fem ska man behöva byta ut den
     print(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
+    lägga_till_i_kista(spelaren,item_i_kistan)
 
 
 def lägga_till_i_kista(spelare, nytt_item):
@@ -27,12 +26,20 @@ def lägga_till_i_kista(spelare, nytt_item):
     else: 
         print("Inventoryt är fullt")
         svar = input("Vill du byta ut ett item i inventoryt")
-        if svar == "ja":
+        if svar.lower() == "ja":
             printasaker.printa_inventory(spelare)
-            for i in range(len(self.inventory)):
-                print(f"{i + 1}. {self.inventory[i].name}")
-                val = int(input("Vilket nummer vill du byta ut? "))
-                inventory[val - 1] = ny_item
+            for i in range(len(spelare.inventory)):
+                print(f"{i + 1}. {spelare.inventory[i].name}")
+            while True:
+                try:
+                    val = int(input("Vilket nummer vill du byta ut? "))
+                    if 1 <= val <= len(spelare.inventory):
+                        break
+                    else:
+                        print(f"skriv mellan 1 och {len(spelare.inventory)}")
+                except:
+                    print("Skriv ett nummer, inte med bokstäver")
+            spelare.inventory[val - 1] = nytt_item
 
 
 
