@@ -6,7 +6,7 @@ import text
 
 text.print_title()
 spelarens_namn = printasaker.print_början()
-spelare = klasser.player (10, 100, 0)
+spelare = klasser.player (10, 100,[], 0)
 
 
 dorrar = ["Monster", "Kista", "Fälla"]
