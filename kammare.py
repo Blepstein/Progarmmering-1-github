@@ -8,23 +8,18 @@ def fälla(spelaren):
 
 
 
-svärd = klasser.item ("svärd",10)
-dolk = klasser.item ("dolk",10)
-spjut = klasser.item ("spjut",10)
-stridsklubba = klasser.item ("stridsklubba",10)
-
 
 #if klasser.kammartyp == "kista":
 def kista(spelaren):
-    #FÖR KISTOR OCH FÄLLOR
-    frukter = [svärd, dolk, spjut, stridsklubba]
-    # Äpple har vikt 70, Banan 25, Drakfrukt 5 (totalt 100)
-    resultat = rand.choices(frukter, weights=[70, 25, 10, 5], k=1)
-    item_i_kistan = resultat[0]
+    vapentyp = rand.choice(["svärd", "dolk", "spjut", "stridsklubba"])
+    bonus = rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0]
+    
+    item_i_kistan = klasser.item(vapentyp, bonus)
     spelaren.inventory.append(item_i_kistan)
     print(f"Du hittade en {item_i_kistan.name}!")
     lägga_till_i_kista(spelaren,resultat)
     #om kistans items är mer än fem ska man behöva byta ut den
+    print(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
 
 
 def lägga_till_i_kista(spelare, nytt_item):
