@@ -25,9 +25,8 @@ def lägga_till_i_kista(spelare, nytt_item):
         spelare.inventory.append(nytt_item)
     else: 
         print("Inventoryt är fullt")
-        svar = input("Vill du byta ut ett item i inventoryt")
+        svar = input("Vill du byta ut ett item i inventoryt, skriv ja om du vill")
         if svar.lower() == "ja":
-            printasaker.printa_inventory(spelare)
             for i in range(len(spelare.inventory)):
                 print(f"{i + 1}. {spelare.inventory[i].name}")
             while True:
@@ -42,23 +41,25 @@ def lägga_till_i_kista(spelare, nytt_item):
             spelare.inventory[val - 1] = nytt_item
 
 
-
-
-
-
-
 def monster_fight(spelaren):
 #while hp > 0:
     monster = rand.randint(5,30)
-    if spelaren.strengh < monster:
+    spelarens_strengh = räkna_strengh(spelaren)
+    print(spelarens_strengh)
+    if spelarens_strengh < monster:
         print('Monstret slog ner dig!')
         spelaren.hp = spelaren.hp - 10
         print(f"Du förlorade 10hp och har {spelaren.hp} kvar")
-    elif spelaren.strengh == monster:
+    elif spelarens_strengh == monster:
         print('Oavgjort')
     else:
         print('Du slog ner monstret!')
         spelaren.level += 1
         print(f"Nu är du på level {spelaren.level}")
 
+def räkna_strengh(spelare):
+    total_strengh= spelare.strengh
+    for item in spelare.inventory:
+        total_strengh += item.strengh_bonus
+    return total_strengh
 

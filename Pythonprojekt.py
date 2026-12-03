@@ -13,7 +13,7 @@ dorrar = ["Monster", "Kista", "Fälla"]
 
 
 
-while spelare.hp>0 or spelare.level<10:
+while spelare.hp>0 and spelare.level<10:
     rand.shuffle(dorrar)
     while True:
         val= input(f"Hej {spelarens_namn} tryck s för att starta eller i för att se inventory eller e för egenskaper: ")
