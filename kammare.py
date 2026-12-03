@@ -8,20 +8,20 @@ def fälla(spelaren):
 
 
 
-svärd = klasser.item ("svärd",10)
-dolk = klasser.item ("dolk",10)
-spjut = klasser.item ("spjut",10)
-stridsklubba = klasser.item ("stridsklubba",10)
+svärd = klasser.item ("svärd", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
+dolk = klasser.item ("dolk", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
+spjut = klasser.item ("spjut", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
+stridsklubba = klasser.item ("stridsklubba", rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0])
 
 
 #if klasser.kammartyp == "kista":
 def kista(spelaren):
-    vapen = [svärd, dolk, spjut, stridsklubba]
-    resultat = rand.choices(vapen, weights=[25,25,25,25], k=1)
-    item_i_kistan = resultat[0]
+    vapentyp = rand.choice(["svärd", "dolk", "spjut", "stridsklubba"])
+    bonus = rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0]
+    
+    item_i_kistan = klasser.item(vapentyp, bonus)
     spelaren.inventory.append(item_i_kistan)
-    print(f"Du hittade en {item_i_kistan.name}!")
-    #om kistans items är mer än fem ska man behöva byta ut den
+    print(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
 
 
 def monster_fight(spelaren):
