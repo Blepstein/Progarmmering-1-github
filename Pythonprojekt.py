@@ -6,7 +6,7 @@ import text
 
 text.print_title()
 spelarens_namn = printasaker.print_början()
-spelare = klasser.player (10, 100,[], 0)
+spelare = klasser.player (10, 100,[], 1)
 
 
 dorrar = ["Monster", "Kista", "Fälla"]
@@ -22,7 +22,7 @@ while spelare.hp>0:
         elif val=="i":
             printasaker.printa_inventory(spelare)
         elif val=="e":
-            spelare.print_egenskaper()
+            printasaker.print_egenskaper(spelare)
         else:
             print("Skriv s i eller e")
 
