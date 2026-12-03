@@ -15,9 +15,8 @@ def kista(spelaren):
     bonus = rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0]
     
     item_i_kistan = klasser.item(vapentyp, bonus)
-    spelaren.inventory.append(item_i_kistan)
     print(f"Du hittade en {item_i_kistan.name}!")
-    lägga_till_i_kista(spelaren,resultat)
+    lägga_till_i_kista(spelaren, item_i_kistan)
     #om kistans items är mer än fem ska man behöva byta ut den
     print(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
 
