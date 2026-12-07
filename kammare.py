@@ -3,9 +3,9 @@ import random as rand
 import printasaker
 
 def fälla(spelaren):
-    skada = rand.choices([5, 15, 10], weights=[50, 10, 20], k=1)
+    skada = rand.choices([5, 15, 10], weights=[50, 20, 30], k=1)
     spelaren.hp -= skada[0]
-    print(f"Du stötte på en fälla och har kvar {spelaren.hp} hp")
+    printasaker.print_slow(f"Du stötte på en fälla och har kvar {spelaren.hp} hp")
 
 
 def kista(spelaren):

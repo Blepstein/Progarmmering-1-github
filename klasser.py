@@ -8,7 +8,7 @@ class player:
     def __init__(self,strengh, hp, inventory ,level):
         self.strengh = strengh
         self.hp = hp
-        self.inventory = inventory #inte []?
+        self.inventory = inventory 
         self.level = level
   
 class monster:

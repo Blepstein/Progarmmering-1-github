@@ -15,19 +15,21 @@ dorrar = ["Monster", "Kista", "Fälla"]
 while spelare.hp>0 and spelare.level<10:
     rand.shuffle(dorrar)
     while True:
-        val= input(f"Hej {spelarens_namn} tryck s för att starta eller i för att se inventory eller e för egenskaper: ")
-        if val=="s":
+        printasaker.print_medium(f"Hej {spelarens_namn} tryck 'S' för att starta eller 'I' för att se inventory eller 'E' för egenskaper: ")
+        val= input("> ")
+        if val.lower() =="s".islower():
             break
-        elif val=="i":
+        elif val.lower() =="i":
             printasaker.printa_inventory(spelare)
-        elif val=="e":
+        elif val.lower() =="e":
             printasaker.print_egenskaper(spelare)
         else:
             print("Skriv s i eller e")
 
     while True:
         try:
-            kammarnummer = int(input(printasaker.print_slow("Välj mellan kammare 1 2 eller 3 ")))
+            printasaker.print_medium("Välj mellan kammare 1 2 eller 3 ")
+            kammarnummer = int(input("> "))
 
             if kammarnummer == 1 or kammarnummer == 2 or kammarnummer == 3:
                 break
@@ -44,5 +46,3 @@ while spelare.hp>0 and spelare.level<10:
         kammare.fälla(spelare)
     elif kammartyp=="Kista":
         kammare.kista(spelare)
-
-
