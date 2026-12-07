@@ -17,7 +17,7 @@ while spelare.hp>0 and spelare.level<10:
     while True:
         printasaker.print_medium(f"Hej {spelarens_namn} tryck 'S' för att starta eller 'I' för att se inventory eller 'E' för egenskaper: ")
         val= input("> ")
-        if val.lower() =="s".islower():
+        if val.lower() =="s":
             break
         elif val.lower() =="i":
             printasaker.printa_inventory(spelare)
