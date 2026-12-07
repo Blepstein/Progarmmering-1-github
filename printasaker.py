@@ -22,12 +22,20 @@ title = R"""
 def print_title():
     print(title)
 
+# import time
+# def print_medium(message):
+#     for char in message:
+#         print(char, end='', flush=True)
+#         time.sleep(0.01)
+#     print()
+
 import time
-def print_medium(message):
+
+def print_medium(message, end="\n"):
     for char in message:
         print(char, end='', flush=True)
         time.sleep(0.01)
-    print()
+    print(end, end="")
 
 def print_slow(message):
     for char in message:
@@ -43,14 +51,14 @@ def print_början():
 
 def printa_inventory(spelare):
     if len(spelare.inventory) == 0:
-        print("Ryggsäcken är tom.")
+        print_medium("Ryggsäcken är tom.")
         return
     for item in spelare.inventory:
-        print(item.name, end=", ")
+        print_medium(item.name, end=", ")
     print()
 
 
 def print_egenskaper(spelare):
-    print(f"Du har {spelare.strengh} strength och {spelare.hp} hp och är på level {spelare.level}", end="")
-    print(" och i ditt inventory har du: ", end="")
+    print_medium(f"Du har {spelare.strengh} strength och {spelare.hp} hp och är på level {spelare.level}", end="")
+    print_medium(" och i ditt inventory har du: ", end="")
     printa_inventory(spelare)
