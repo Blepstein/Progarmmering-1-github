@@ -27,7 +27,7 @@ while spelare.hp>0 and spelare.level<10:
 
     while True:
         try:
-            kammarnummer = int(input("Välj mellan kammare 1 2 eller 3 "))
+            kammarnummer = int(input(printasaker.print_slow("Välj mellan kammare 1 2 eller 3 ")))
 
             if kammarnummer == 1 or kammarnummer == 2 or kammarnummer == 3:
                 break
