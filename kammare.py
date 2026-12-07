@@ -16,7 +16,7 @@ def kista(spelaren):
     vapentyp = rand.choice(["svärd", "dolk", "spjut", "stridsklubba"])
     bonus = rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0]
     item_i_kistan = klasser.item(vapentyp, bonus)
-    print(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
+    printasaker.print_slow(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
     lägga_till_i_kista(spelaren,item_i_kistan)
 
 
