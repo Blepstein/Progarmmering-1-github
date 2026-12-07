@@ -22,6 +22,12 @@ title = R"""
 def print_title():
     print(title)
 
+import time
+def print_slow(message):
+    for char in message:
+        print(char, end='', flush=True)
+        time.sleep(0.03)
+    print()
 
 def print_början():
     print("Detta är ett textbaserat äventyrsspel där du navigerar genom kammare i slott, samlar på dig föremål och slåss mot monster")
@@ -39,3 +45,4 @@ def print_egenskaper(self):
     print(f"Du har {self.strengh} strengh och {self.hp} hp och är på {self.level} level", end="")
     print(" och i ditt inventory har du: ",end="")
     printa_inventory(self)
+
