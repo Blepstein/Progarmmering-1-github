@@ -3,18 +3,14 @@ import random as rand
 import printasaker
 
 def fälla(spelaren):
-    # if kammartyp == "fälla":
-    skada = rand.choices([10, 25, 15], weights=[50, 10, 20], k=1)
+    skada = rand.choices([5, 15, 10], weights=[50, 10, 20], k=1)
     spelaren.hp -= skada[0]
     print(f"Du stötte på en fälla och har kvar {spelaren.hp} hp")
 
 
-
-
-#if klasser.kammartyp == "kista":
 def kista(spelaren):
     vapentyp = rand.choice(["svärd", "dolk", "spjut", "stridsklubba"])
-    bonus = rand.choices([10, 15, 20], weights=[50, 30, 20], k=1)[0]
+    bonus = rand.choices([5, 8, 2], weights=[50, 30, 20], k=1)[0]
     item_i_kistan = klasser.item(vapentyp, bonus)
     printasaker.print_slow(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
     lägga_till_i_kista(spelaren,item_i_kistan)
@@ -42,14 +38,18 @@ def lägga_till_i_kista(spelare, nytt_item):
 
 
 def monster_fight(spelaren):
-#while hp > 0:
-    monster = rand.randint(5,30)
+    monster = rand.choices(
+    [rand.randint(5, 15), rand.randint(12, 22), rand.randint(18, 30)],
+    weights=[50, 35, 15],
+    k=1
+    )[0]
     spelarens_strengh = räkna_strengh(spelaren)
-    print(spelarens_strengh)
     if spelarens_strengh < monster:
+        skillnad = monster - spelarens_strengh
+        skada = skillnad 
         print('Monstret slog ner dig!')
-        spelaren.hp = spelaren.hp - 10
-        print(f"Du förlorade 10hp och har {spelaren.hp} kvar")
+        spelaren.hp -= skada
+        print(f"Du förlorade {skada} HP och har {spelaren.hp} kvar")
     elif spelarens_strengh == monster:
         print('Oavgjort')
     else:
