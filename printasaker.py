@@ -22,19 +22,13 @@ title = R"""
 def print_title():
     print(title)
 
-# import time
-# def print_medium(message):
-#     for char in message:
-#         print(char, end='', flush=True)
-#         time.sleep(0.01)
-#     print()
 
 import time
 
 def print_medium(message, end="\n"):
     for char in message:
         print(char, end='', flush=True)
-        time.sleep(0.01)
+        time.sleep(0.008)
     print(end, end="")
 
 def print_slow(message):
@@ -59,7 +53,8 @@ def printa_inventory(spelare):
 
 
 def print_egenskaper(spelare):
-    print_medium(f"Du har {spelare.strengh} strength")
+    summan_strengh = kammare.räkna_strengh(spelare)
+    print_medium(f"Du har {summan} strength")
     print_medium(f"Du har {spelare.hp} HP")
     print_medium(f"Du är på level {spelare.level}")
 

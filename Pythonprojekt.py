@@ -24,7 +24,7 @@ while spelare.hp>0 and spelare.level<10:
         elif val.lower() =="e":
             printasaker.print_egenskaper(spelare)
         else:
-            print("Skriv s i eller e")
+            print("Skriv 'S' 'i' eller 'E' ")
 
     while True:
         try:
@@ -46,3 +46,8 @@ while spelare.hp>0 and spelare.level<10:
         kammare.fälla(spelare)
     elif kammartyp=="Kista":
         kammare.kista(spelare)
+
+if spelare.level==10:
+    printasaker.print_slow("Du nådde level 10 och klarade spelet")
+elif spelare.hp<=0:
+    printasaker.print_slow("Du förlora all din hp och dog")

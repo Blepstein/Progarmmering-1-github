@@ -5,11 +5,11 @@ import printasaker
 def fälla(spelaren):
     skada = rand.choices([5, 15, 10], weights=[50, 20, 30], k=1)
     spelaren.hp -= skada[0]
-    printasaker.print_slow(f"Du stötte på en fälla och har kvar {spelaren.hp} hp")
+    printasaker.print_slow(f"Du stötte på en fälla och förlorade {skada[0]}hp nu har du {spelaren.hp} hp kvar")
 
 
 def kista(spelaren):
-    vapentyp = rand.choice(["svärd", "dolk", "spjut", "stridsklubba"])
+    vapentyp = rand.choice(["Svärd", "Dolk", "Spjut", "Stridsklubba"])
     bonus = rand.choices([5, 8, 2], weights=[50, 30, 20], k=1)[0]
     item_i_kistan = klasser.item(vapentyp, bonus)
     printasaker.print_slow(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
@@ -26,7 +26,7 @@ def lägga_till_i_kista(spelare, nytt_item):
             svar = input(">")
             if svar.lower() == "ja":
                 for i in range(len(spelare.inventory)):
-                    print(f"{i + 1}. {spelare.inventory[i].name}")
+                    print(f"{i + 1}. {spelare.inventory[i].name} (+{spelare.inventory[i].strengh_bonus})")
                 while True:
                     try:
                         printasaker.print_medium("Vilket nummer vill du byta ut? ")
@@ -38,8 +38,10 @@ def lägga_till_i_kista(spelare, nytt_item):
                     except:
                         print("Skriv ett nummer, inte med bokstäver")
                 spelare.inventory[val - 1] = nytt_item
+                break
             elif svar.lower() == "nej":
                 printasaker.print_medium("Du behöll ditt inventory")
+                break
             else:
                 printasaker.print_medium("Skriv 'Ja' eller 'Nej'")
 
