@@ -54,11 +54,14 @@ def printa_inventory(spelare):
         print_medium("Ryggsäcken är tom.")
         return
     for item in spelare.inventory:
-        print_medium(item.name, end=", ")
+        print_medium(f"{item.name} (+{item.strengh_bonus})", end=", ")
     print()
 
 
 def print_egenskaper(spelare):
-    print_medium(f"Du har {spelare.strengh} strength och {spelare.hp} hp och är på level {spelare.level}", end="")
-    print_medium(" och i ditt inventory har du: ", end="")
+    print_medium(f"Du har {spelare.strengh} strength")
+    print_medium(f"Du har {spelare.hp} HP")
+    print_medium(f"Du är på level {spelare.level}")
+
+    print_medium("Ditt inventory:")
     printa_inventory(spelare)

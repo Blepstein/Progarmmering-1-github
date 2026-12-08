@@ -21,26 +21,31 @@ def lägga_till_i_kista(spelare, nytt_item):
         spelare.inventory.append(nytt_item)
     else: 
         print("Inventoryt är fullt")
-        svar = input("Vill du byta ut ett item i inventoryt, skriv ja om du vill")
-        if svar.lower() == "ja":
-            for i in range(len(spelare.inventory)):
-                print(f"{i + 1}. {spelare.inventory[i].name}")
-            while True:
-                try:
-                    printasaker.print_medium("Vilket nummer vill du byta ut? ")
-                    val = int(input(">"))
-                    if 1 <= val <= len(spelare.inventory):
-                        break
-                    else:
-                        print(f"skriv mellan 1 och {len(spelare.inventory)}")
-                except:
-                    print("Skriv ett nummer, inte med bokstäver")
-            spelare.inventory[val - 1] = nytt_item
-
+        while True:
+            printasaker.print_medium("Vill du byta ut ett item i inventoryt, skriv 'ja' om du vill eller 'nej'")
+            svar = input(">")
+            if svar.lower() == "ja":
+                for i in range(len(spelare.inventory)):
+                    print(f"{i + 1}. {spelare.inventory[i].name}")
+                while True:
+                    try:
+                        printasaker.print_medium("Vilket nummer vill du byta ut? ")
+                        val = int(input(">"))
+                        if 1 <= val <= len(spelare.inventory):
+                            break
+                        else:
+                            print(f"skriv mellan 1 och {len(spelare.inventory)}")
+                    except:
+                        print("Skriv ett nummer, inte med bokstäver")
+                spelare.inventory[val - 1] = nytt_item
+            elif svar.lower() == "nej":
+                printasaker.print_medium("Du behöll ditt inventory")
+            else:
+                printasaker.print_medium("Skriv 'Ja' eller 'Nej'")
 
 def monster_fight(spelaren):
     monster = rand.choices(
-    [rand.randint(5, 15), rand.randint(12, 22), rand.randint(18, 30)],
+    [rand.randint(5, 15), rand.randint(12, 22), rand.randint(18, 25)],
     weights=[50, 35, 15],
     k=1
     )[0]
