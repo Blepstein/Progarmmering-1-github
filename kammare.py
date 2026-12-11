@@ -10,7 +10,7 @@ def fälla(spelaren):
 
 def kista(spelaren):
     vapentyp = rand.choice(["Svärd", "Dolk", "Spjut", "Stridsklubba"])
-    bonus = rand.choices([5, 8, 2], weights=[50, 30, 20], k=1)[0]
+    bonus = rand.choices([4, 6, 2], weights=[50, 30, 20], k=1)[0]
     item_i_kistan = klasser.item(vapentyp, bonus)
     printasaker.print_slow(f"Du hittade en {item_i_kistan.name} med +{bonus} i bonus!")
     lägga_till_i_kista(spelaren,item_i_kistan)
@@ -47,8 +47,8 @@ def lägga_till_i_kista(spelare, nytt_item):
 
 def monster_fight(spelaren):
     monster = rand.choices(
-    [rand.randint(5, 15), rand.randint(12, 22), rand.randint(18, 25)],
-    weights=[50, 35, 15],
+    [rand.randint(5, 15), rand.randint(12, 22), rand.randint(20, 30)],
+    weights=[45, 30, 25],
     k=1
     )[0]
     spelarens_strengh = räkna_strengh(spelaren)

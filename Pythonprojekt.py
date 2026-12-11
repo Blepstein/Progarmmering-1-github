@@ -15,7 +15,7 @@ dorrar = ["Monster", "Kista", "Fälla"]
 while spelare.hp>0 and spelare.level<10:
     rand.shuffle(dorrar)
     while True:
-        printasaker.print_medium(f"Hej {spelarens_namn} tryck 'S' för att välja mellan kammare eller 'I' för att se inventory eller 'E' för egenskaper: ")
+        printasaker.print_medium(f"Hej {spelarens_namn} tryck 'S' för att välja mellan kammare, 'I' för att se inventory eller 'E' för egenskaper: ")
         val= input("> ")
         if val.lower() =="s":
             break
